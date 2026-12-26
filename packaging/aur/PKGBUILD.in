@@ -1,0 +1,44 @@
+# Maintainer: kiroushi <4924420+kiroushi at users dot noreply dot github dot com>
+pkgname=cosmic-ext-idleddc
+pkgver=@VERSION@
+pkgrel=1
+pkgdesc='Dim external monitors on Wayland idle over DDC/CI for COSMIC and other desktops'
+arch=('x86_64')
+url='https://github.com/kiroushi/idleddc'
+license=('MIT')
+depends=('glibc' 'libgcc')
+makedepends=('cargo' 'just')
+optdepends=('systemd: start a user service for each monitor'
+            'ddcutil: identify the monitor I2C bus')
+provides=("idleddc=$pkgver")
+conflicts=('idleddc')
+source=("$url/releases/download/v$pkgver/idleddc-$pkgver.tar.gz")
+sha256sums=('@SHA256@')
+
+prepare() {
+    cd "idleddc-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    cargo fetch --locked --target host-tuple
+}
+
+build() {
+    cd "idleddc-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target CARGO_PROFILE_RELEASE_STRIP=none
+    just build-release --frozen --all-features
+}
+
+check() {
+    cd "idleddc-$pkgver"
+    export RUSTUP_TOOLCHAIN=stable
+    export CARGO_TARGET_DIR=target
+    just test --frozen --all-features
+}
+
+package() {
+    cd "idleddc-$pkgver"
+    export CARGO_TARGET_DIR=target
+    just rootdir="$pkgdir" install
+    mv "$pkgdir/usr/share/licenses/idleddc" "$pkgdir/usr/share/licenses/$pkgname"
+    mv "$pkgdir/usr/share/doc/idleddc" "$pkgdir/usr/share/doc/$pkgname"
+}

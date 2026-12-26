@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="console-application">
+  <id>io.github.kiroushi.idleddc</id>
+  <name>idleddc</name>
+  <summary>Dim external monitors when your Wayland desktop is idle</summary>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <content_rating type="oars-1.1"/>
+  <developer id="io.github.kiroushi">
+    <name>kiroushi</name>
+  </developer>
+  <description>
+    <p>Keep a running application visible while reducing monitor brightness over DDC/CI.
+    Choose how long to wait and how far to dim the screen at each step.
+    Keyboard or pointer activity restores the original brightness.</p>
+    <p>Use the command line to select a monitor and enable its systemd user service.
+    This independent project works with the COSMIC™ desktop and other Wayland
+    compositors with version 2 of the idle notification protocol.</p>
+  </description>
+  <provides>
+    <binary>idleddc</binary>
+  </provides>
+  <url type="homepage">https://github.com/kiroushi/idleddc</url>
+  <url type="bugtracker">https://github.com/kiroushi/idleddc/issues</url>
+  <url type="vcs-browser">https://github.com/kiroushi/idleddc</url>
+</component>
