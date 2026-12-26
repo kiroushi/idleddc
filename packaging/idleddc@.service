@@ -1,0 +1,16 @@
+[Unit]
+Description=Dim the monitor on I2C bus %i when Wayland is idle
+PartOf=graphical-session.target
+After=graphical-session-pre.target
+
+[Service]
+Environment="STEPS=120:40,300:20,600:5"
+ExecStart=%h/.local/bin/idleddc run --bus %i --steps ${STEPS}
+Restart=on-failure
+RestartSec=15
+TimeoutStopSec=10
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_UNIX
+
+[Install]
+WantedBy=graphical-session.target
